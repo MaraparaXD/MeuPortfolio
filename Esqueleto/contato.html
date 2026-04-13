@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Zendar | Contacto</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos CSS Incorporados -->
+    <style>
+        @keyframes pixelAppear {
+            0% { opacity: 0; transform: scale(0); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes pixelDisappear {
+            0% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        .pixel-in { 
+            animation: pixelAppear 0.4s forwards cubic-bezier(0.4, 0, 0.2, 1); 
+            opacity: 0; 
+        }
+
+        .pixel-out { 
+            animation: pixelDisappear 0.4s forwards cubic-bezier(0.4, 0, 0.2, 1); 
+            opacity: 1; 
+        }
+
+        /* Oculta scrollbar mas permite scroll com um estilo customizado */
+        ::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: #0c0a09; 
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: #78350f; 
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: #d97706; 
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-stone-950 text-stone-300 font-sans selection:bg-amber-700 selection:text-white relative overflow-x-hidden">
+
+    <!-- TELA DE TRANSIÇÃO (PIXEL DISSOLVE) -->
+    <div id="loading-screen" class="fixed inset-0 z-[100] flex items-center justify-center pointer-events-auto">
+        <div id="pixel-grid" class="absolute inset-0 grid grid-cols-12 grid-rows-12 bg-transparent"></div>
+        <div id="loading-content" class="relative z-10 flex flex-col items-center gap-4 transition-opacity duration-300 opacity-100 delay-500">
+            <div class="animate-bounce text-amber-500">
+                <!-- Ícone SVG de Sinal/Antena direto no código -->
+                <svg class="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <div id="loading-tech-name" class="font-mono text-amber-500 text-sm tracking-widest uppercase animate-pulse">
+                A_Abrir_Canal: [CONTACTO]...
+            </div>
+        </div>
+    </div>
+
+    <!-- Efeito de textura de fundo -->
+    <div class="fixed inset-0 opacity-[0.03] pointer-events-none z-0" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png')"></div>
+
+    <!-- HEADER / MENU -->
+    <header class="fixed w-full top-0 z-50 bg-stone-950/90 backdrop-blur-md border-b-2 border-amber-900/30 shadow-[0_4px_20px_-10px_rgba(245,158,11,0.15)]">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <a href="index.html" class="text-3xl font-bold tracking-widest text-amber-500 font-serif drop-shadow-[0_0_8px_rgba(245,158,11,0.4)] uppercase text-left">
+                Dev Zendar
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-sm font-mono tracking-widest uppercase items-center">
+                <a href="projetos.html" class="text-stone-400 hover:text-amber-400 transition-colors">Projetos</a>
+                <a href="sobre.html" class="text-stone-400 hover:text-amber-400 transition-colors">Sobre Mim</a>
+                <a href="blog.html" class="text-stone-400 hover:text-amber-400 transition-colors">Blog & Artigos</a>
+                <a href="contato.html" class="text-amber-500 hover:text-amber-400 transition-colors">Contacto</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="md:hidden text-stone-400 hover:text-amber-500">
+                <svg id="menu-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden bg-stone-900 border-b border-amber-900/50 px-6 py-4 flex-col space-y-4 font-mono uppercase text-sm tracking-wider items-start">
+            <a href="projetos.html" class="text-stone-400 hover:text-amber-500 text-left w-full">Projetos</a>
+            <a href="sobre.html" class="text-stone-400 hover:text-amber-500 text-left w-full">Sobre Mim</a>
+            <a href="blog.html" class="text-stone-400 hover:text-amber-500 text-left w-full">Blog & Artigos</a>
+            <a href="contato.html" class="text-amber-500 hover:text-amber-400 text-left w-full">Contacto</a>
+        </div>
+    </header>
+
+    <div class="pt-32 relative z-10"></div>
+
+    <main class="relative z-10 min-h-[70vh]">
+        
+        <!-- CABEÇALHO DA PÁGINA -->
+        <section class="container mx-auto px-6 mb-12 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1 bg-stone-900 border border-amber-900/50 text-amber-500 font-mono text-xs tracking-widest uppercase shadow-[0_0_10px_rgba(245,158,11,0.1)] mb-6">
+                <!-- SVG Satélite -->
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
+                Frequência_Aberta
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-amber-500 font-serif mb-6 drop-shadow-[0_0_15px_rgba(245,158,11,0.2)]">Invocar o Mago</h1>
+            <p class="text-lg text-stone-400 max-w-2xl mx-auto font-serif leading-relaxed">
+                Precisa de proteger a sua infraestrutura, extrair insights valiosos de dados brutos ou automatizar processos exaustivos? Utilize o terminal abaixo ou os canais diretos para estabelecer contacto.
+            </p>
+        </section>
+
+        <!-- SECÇÃO DE CONTACTO PRINCIPAL -->
+        <section class="container mx-auto px-6 pb-24">
+            <div class="flex flex-col lg:flex-row gap-12 max-w-5xl mx-auto">
+                
+                <!-- Esquerda: Redes e Info -->
+                <div class="w-full lg:w-1/3 space-y-6">
+                    <div class="bg-stone-900 border-2 border-stone-800 p-6 sm:p-8 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.5)]">
+                        <h3 class="text-xl font-bold text-stone-200 font-serif mb-6 border-b border-stone-800 pb-3">Redes de Comunicação</h3>
+                        
+                        <div class="space-y-6">
+                            
+                            <!-- Email (SVG Direto) -->
+                            <a href="mailto:tiagomaraparaleak475@gmail.com" class="flex items-center gap-4 text-stone-400 hover:text-amber-500 transition-colors group">
+                                <div class="p-3 bg-stone-950 border border-stone-800 group-hover:border-amber-600 transition-colors rounded-sm flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-stone-400 group-hover:text-amber-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-sm break-all">tiagomaraparaleak475<br>@gmail.com</span>
+                            </a>
+
+                            <!-- WhatsApp (SVG Direto) -->
+                            <a href="https://wa.me/qr/NXEHESY3HPKSP1" target="_blank" class="flex items-center gap-4 text-stone-400 hover:text-amber-500 transition-colors group">
+                                <div class="p-3 bg-stone-950 border border-stone-800 group-hover:border-amber-600 transition-colors rounded-sm flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-stone-400 group-hover:text-amber-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-sm">(92) 99275-2711</span>
+                            </a>
+                            
+                            <!-- LinkedIn (SVG que forneceu) -->
+                            <a href="https://www.linkedin.com/in/tiagomaraparaleao/" target="_blank" class="flex items-center gap-4 text-stone-400 hover:text-amber-500 transition-colors group">
+                                <div class="p-3 bg-stone-950 border border-stone-800 group-hover:border-amber-600 transition-colors rounded-sm flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-stone-400 group-hover:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M4.98 3.5C4.98 5 3.87 6.1 2.49 6.1S0 5 0 3.5 1.11.9 2.49.9s2.49 1.1 2.49 2.6zM.22 8.09h4.53V24H.22zM8.4 8.09h4.34v2.17h.06c.6-1.13 2.06-2.32 4.24-2.32 4.53 0 5.37 2.98 5.37 6.85V24h-4.54v-7.88c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.17V24H8.4z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-sm">/in/tiagomaraparaleao</span>
+                            </a>
+                            
+                            <!-- GitHub (SVG que forneceu) -->
+                            <a href="https://github.com/MaraparaXD" target="_blank" class="flex items-center gap-4 text-stone-400 hover:text-amber-500 transition-colors group">
+                                <div class="p-3 bg-stone-950 border border-stone-800 group-hover:border-amber-600 transition-colors rounded-sm flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-stone-400 group-hover:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 008 10.95c.6.1.82-.26.82-.58v-2.04c-3.25.7-3.94-1.56-3.94-1.56-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.78 1.3 3.45.99.1-.77.42-1.3.76-1.6-2.6-.3-5.33-1.3-5.33-5.78 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.5.1-3.12 0 0 .98-.31 3.2 1.2a11.2 11.2 0 015.8 0c2.22-1.5 3.2-1.2 3.2-1.2.62 1.62.22 2.82.1 3.12.75.82 1.2 1.85 1.2 3.12 0 4.5-2.74 5.47-5.35 5.77.43.37.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-sm">/MaraparaXD</span>
+                            </a>
+                            
+                            <!-- Localização (SVG) -->
+                            <div class="flex items-center gap-4 text-stone-400 pt-4 border-t border-stone-800">
+                                <div class="p-3 bg-stone-950 border border-stone-800 rounded-sm flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-mono text-sm">Santarém, PA - Brasil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direita: Terminal de Contacto -->
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-stone-900 border-2 border-amber-900/50 p-6 md:p-8 shadow-[0_0_30px_rgba(245,158,11,0.05)] relative overflow-hidden h-full flex flex-col">
+                        <!-- Efeito Scanline no terminal -->
+                        <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: linear-gradient(rgba(18,16,14,0) 50%, rgba(0,0,0,0.25) 50%), linear-gradient(90deg, rgba(255,0,0,0.06), rgba(0,255,0,0.02), rgba(0,0,255,0.06)); background-size: 100% 4px, 3px 100%;"></div>
+                        
+                        <div class="flex items-center gap-3 mb-8 border-b border-stone-800 pb-4 relative z-10">
+                            <!-- Ícone Terminal SVG -->
+                            <svg class="text-amber-500 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 17l6-6-6-6m12 12h-6"></path></svg>
+                            <h2 class="text-2xl font-mono text-amber-500 uppercase tracking-widest">Terminal_De_Contato.exe</h2>
+                        </div>
+
+                        <form class="space-y-6 font-mono relative z-10 flex-1 flex flex-col" onsubmit="event.preventDefault(); alert('Mensagem transmitida com sucesso para a base do Dev Zendar!'); this.reset();">
+                            <div>
+                                <label class="block text-stone-400 text-sm mb-2 uppercase">&gt; Nome_da_Entidade:</label>
+                                <input type="text" required class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 outline-none px-4 py-3 text-stone-200 placeholder-stone-700 transition-colors" placeholder="Identifique-se..." />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-stone-400 text-sm mb-2 uppercase">&gt; Frequência_de_Sinal (Email):</label>
+                                <input type="email" required class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 outline-none px-4 py-3 text-stone-200 placeholder-stone-700 transition-colors" placeholder="email@dominio.com" />
+                            </div>
+                            
+                            <div class="flex-1 flex flex-col">
+                                <label class="block text-stone-400 text-sm mb-2 uppercase">&gt; Mensagem_Arcana:</label>
+                                <textarea rows="6" required class="w-full flex-1 bg-stone-950 border border-stone-700 focus:border-amber-500 outline-none px-4 py-3 text-stone-200 placeholder-stone-700 transition-colors resize-none" placeholder="O que deseja invocar? (Vagas, Projetos, Consultoria...)"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-amber-700 hover:bg-amber-600 text-stone-100 font-bold uppercase tracking-widest py-4 transition-colors flex justify-center items-center gap-3 shadow-[0_0_15px_rgba(245,158,11,0.2)] mt-auto">
+                                <!-- Ícone Send SVG -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                Transmitir Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 py-8 border-t-2 border-amber-900/30 text-center text-stone-600 font-mono text-sm relative z-10">
+        <!-- Ícones Sociais no Rodapé usando SVGs inlines da mesma forma -->
+        <div class="flex justify-center gap-6 mb-4">
+            <a href="https://github.com/MaraparaXD" target="_blank" class="text-stone-500 hover:text-amber-500 transition-transform hover:scale-110" title="GitHub">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 008 10.95c.6.1.82-.26.82-.58v-2.04c-3.25.7-3.94-1.56-3.94-1.56-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.78 1.3 3.45.99.1-.77.42-1.3.76-1.6-2.6-.3-5.33-1.3-5.33-5.78 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.5.1-3.12 0 0 .98-.31 3.2 1.2a11.2 11.2 0 015.8 0c2.22-1.5 3.2-1.2 3.2-1.2.62 1.62.22 2.82.1 3.12.75.82 1.2 1.85 1.2 3.12 0 4.5-2.74 5.47-5.35 5.77.43.37.82 1.1.82 2.22v3.3c0 .32.22.7.83.58A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/tiagomaraparaleao/" target="_blank" class="text-stone-500 hover:text-amber-500 transition-transform hover:scale-110" title="LinkedIn">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 5 3.87 6.1 2.49 6.1S0 5 0 3.5 1.11.9 2.49.9s2.49 1.1 2.49 2.6zM.22 8.09h4.53V24H.22zM8.4 8.09h4.34v2.17h.06c.6-1.13 2.06-2.32 4.24-2.32 4.53 0 5.37 2.98 5.37 6.85V24h-4.54v-7.88c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.17V24H8.4z"/></svg>
+            </a>
+            <a href="https://wa.me/qr/NXEHESY3HPKSP1" target="_blank" class="text-stone-500 hover:text-amber-500 transition-transform hover:scale-110" title="WhatsApp">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            </a>
+            <a href="mailto:tiagomaraparaleak475@gmail.com" class="text-stone-500 hover:text-amber-500 transition-transform hover:scale-110" title="E-mail">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </a>
+        </div>
+        
+        <p>&copy; <span id="current-year"></span> Dev Zendar (Tiago). Todos os feitiços reservados.</p>
+    </footer>
+
+    <!-- Scripts Javascript Incorporados -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearElem = document.getElementById('current-year');
+            if(yearElem) yearElem.textContent = new Date().getFullYear();
+
+            // MENU MOBILE TOGGLE
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            let isMenuOpen = false;
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        mobileMenu.classList.remove('hidden');
+                        mobileMenu.classList.add('flex');
+                        menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>'; // Ícone "X" em SVG
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>'; // Ícone "Menu" em SVG
+                    }
+                });
+            }
+
+            // ANIMAÇÃO DE CARREGAMENTO (PIXELS)
+            const pixelGrid = document.getElementById('pixel-grid');
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingContent = document.getElementById('loading-content');
+
+            if (pixelGrid && loadingScreen) {
+                for(let i = 0; i < 144; i++) {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'bg-stone-950 w-full h-full pixel-in';
+                    pixel.style.animationDelay = `${Math.random() * 0.4}s`;
+                    pixelGrid.appendChild(pixel);
+                }
+
+                setTimeout(() => {
+                    const pixels = pixelGrid.querySelectorAll('div');
+                    pixels.forEach(p => {
+                        p.classList.remove('pixel-in');
+                        p.classList.add('pixel-out');
+                    });
+                    if (loadingContent) {
+                        loadingContent.classList.remove('opacity-100');
+                        loadingContent.classList.add('opacity-0');
+                    }
+
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 600);
+                }, 800); 
+            }
+        });
+    </script>
+</body>
+</html>
