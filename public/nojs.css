@@ -1,0 +1,17 @@
+/* Carregado só quando o JavaScript está desativado (<noscript> no <head>).
+   Mantém o menu acessível e esconde controles que dependem de script. */
+@media (max-width: 960px) {
+  html body .nav { position: static; }
+  html body .nav__inner { height: auto; min-height: 62px; flex-wrap: wrap; gap: 12px; padding-block: 14px; }
+  html body .nav__toggle { display: none !important; }
+  html body .nav__menu {
+    position: static; visibility: visible; transform: none; flex-direction: row; flex-wrap: wrap;
+    padding: 0; border: 0; background: transparent; max-height: none; gap: 4px 16px; width: 100%;
+  }
+  html body .nav__menu a { width: auto; padding: 6px 0; border: 0; font-size: .95rem; }
+  html body .nav__menu a.nav__cta { margin: 0; padding: 8px 12px; }
+}
+
+/* Sem JavaScript os filtros não funcionam: todos os projetos ficam visíveis. */
+html body .project[hidden] { display: grid !important; }
+html body .filters { display: none; }

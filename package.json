@@ -1,0 +1,30 @@
+{
+  "name": "tiago-lat",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "lint": "npx --yes @biomejs/biome@2.6.11 lint --diagnostic-level=error src scripts vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "python tests/validate.py"
+  },
+  "dependencies": {
+    "@fontsource/azeret-mono": "^5.3.0",
+    "@fontsource/vt323": "^5.3.1",
+    "lucide-react": "^1.56.0",
+    "motion": "^14.1.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}
